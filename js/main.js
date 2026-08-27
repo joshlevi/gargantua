@@ -347,12 +347,7 @@ function toggleAuto(){
 const audioIntro = document.createElement('audio');
 const audioMain = document.createElement('audio');
 (function initAudio(){
-  const probe = document.createElement('audio');
-  const can = t => { try { return probe.canPlayType(t) !== ''; } catch(e){ return false; } };
-  let src = 'audio/gargantua-main.mp3';
-  if(can('audio/ogg; codecs="opus"')) src = 'audio/gargantua-main.opus';
-  else if(can('audio/mpeg')) src = 'audio/gargantua-main.mp3';
-  else if(can('audio/ogg; codecs="vorbis"')) src = 'audio/gargantua-main.ogg';
+  const src = 'audio/gargantua-main.mp3';
   audioIntro.src = 'audio/gargantua-intro.mp3';
   audioMain.src = src;
   audioIntro.preload = 'auto';
